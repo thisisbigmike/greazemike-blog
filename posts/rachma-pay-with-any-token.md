@@ -10,21 +10,23 @@ tags: payments, solana-pay, nfc, jupiter, coingecko, onchain-data, android
 featured: true
 ---
 
-In Chainalysis's [2024 Global Crypto Adoption Index](https://www.chainalysis.com/blog/2024-global-crypto-adoption-index/), Nigeria ranked second in the world.
+In Chainalysis's [2024 Global Crypto Adoption Index](https://www.chainalysis.com/blog/2024-global-crypto-adoption-index/), the three countries at the top were India, Nigeria and Indonesia. The places where crypto is used most aren't the ones with the most money; they're the ones where local money is hardest to hold on to.
 
-And yet in Nigeria, almost nobody pays for lunch with crypto.
+And yet from Lagos to Jakarta to Mexico City, almost nobody pays for lunch with crypto.
 
-The chain isn't the problem. Solana settles in under a second for a fraction of a cent. The problem is everything a person has to do around it. The shop wants naira. The customer holds SOL, BONK, JUP, or whatever they bought last month. So somebody works out a rate in their head, the customer swaps, copies an address, sends, and then both of them stand at the counter refreshing an explorer and arguing about whether the rate was fair.
+The chain isn't the problem. Solana settles in under a second for a fraction of a cent. The problem is everything a person has to do around it. The shop wants naira, rupiah or pesos. The customer holds SOL, BONK, JUP, or whatever they bought last month. So somebody works out a rate in their head, the customer swaps, copies an address, sends, and then both of them stand at the counter refreshing an explorer and arguing about whether the rate was fair.
 
 Picture Mama Put, who sells rice and stew near the tech hubs in Yaba. A developer finishes his plate. He has $40 of SOL and BONK on his phone and ₦2,000 in his pocket that he'd rather keep. She'd take crypto happily, if it didn't mean learning to swap, trusting a rate she can't check, and staring at her screen until the money shows up. So he pays cash, and crypto loses another small, quiet vote.
 
+Swap the naira for shillings, pesos or rupiah and the same scene plays out at a kibanda in Nairobi, a carinderia in Manila and a taco stand in Mexico City. Hundreds of millions of people now hold crypto. Almost none of the shops they walk past every day can take it.
+
 She doesn't need crypto. She needs to know, the moment he walks away, that she got *exactly* ₦2,000. He doesn't need a new wallet. He needs to spend what he already holds. Between them stand three enemies: **a rate nobody trusts**, **the swap, copy, send and wait routine**, and **tokens that look like money but can't actually be spent**.
 
-I've spent the last year building payment tools for Nigerians: off-ramps, escrow, things that move dollars around. Every one of them ran into the same wall. **Crypto is easy to hold and awkward to spend.**
+I've spent the last year building payment tools for Nigerians: off-ramps, escrow, things that move dollars around. Every one of them ran into the same wall, and it isn't a Nigerian wall. **Crypto is easy to hold and awkward to spend, everywhere.**
 
 So for the CoinGecko × Superteam Long Tail hackathon I built **Rachma**, an Android app for the Solana Seeker. The merchant charges in their own money. The customer pays with any token they hold, by scanning a QR code or tapping phones. The merchant always receives the *exact* USDC they asked for, and their phone chimes about a second after Solana confirms it.
 
-**Why Rachma exists:** Rachma believes crypto only matters here once you can spend it at the counter, and so it's on a mission to make any token as easy to accept as cash, by settling every payment in exact USDC at the local market rate.
+**Why Rachma exists:** Rachma believes crypto only matters once you can spend it at the counter, and so it's on a mission to make any token as easy to accept as cash, for any shop in any country, by settling every payment in exact USDC at the local market rate.
 
 This post is the full stack behind it: every choice, the alternative I turned down, the code that does the work, live onchain data, and everything that broke. If you're building payments, a wallet, or anything that touches long-tail tokens, it should save you a week.
 
@@ -280,9 +282,9 @@ It's not a guarantee, but it's a far better default than relevance for anything 
 
 ## 5. Local money at the real rate
 
-In Nigeria, and in many of the markets I care about, the official rate and the rate people actually get are different numbers. A merchant who charges at the official rate loses money every time they cash out.
+In Nigeria, and in a lot of the world's fastest-growing crypto markets, the official rate and the rate people actually get are different numbers. A merchant who charges at the official rate loses money every time they cash out.
 
-So Rachma prices a charge at the local market's *sell* rate for USDC: the median of what buyers are offering right now, which is what the merchant actually gets when they sell. It's cached for two minutes, and CoinGecko's exchange rates are the fallback for every currency. The home screen shows both sides of that market, buy and sell, so a merchant can see the spread for themselves.
+So Rachma prices a charge at the local market's *sell* rate for USDC, in 12 currencies (naira, shillings, cedis, rand, rupees, reais, Philippine and Mexican pesos, rupiah, euros, pounds and dollars): the median of what buyers are offering right now, which is what the merchant actually gets when they sell. It's cached for two minutes, and CoinGecko's exchange rates are the fallback for every currency. The home screen shows both sides of that market, buy and sell, so a merchant can see the spread for themselves.
 
 ## 6. Hearing the payment in about a second
 
@@ -349,7 +351,7 @@ Being honest about the edges is part of building something people can rely on:
 
 ## Where this is going
 
-A till that takes any token is the first half. The second half is the merchant turning that USDC into naira in their bank account without leaving the app, at the same market rate they charged at. That's the off-ramp work I've been doing for a while, and it's where Rachma goes next.
+A till that takes any token is the first half. The second half is the merchant turning that USDC into naira, shillings or pesos in their own bank account without leaving the app, at the same market rate they charged at. That's the off-ramp work I've been doing for a while, and it's where Rachma goes next: one till, any token in, local money out, in every country where people already hold crypto and still pay for lunch in cash.
 
 ## What I'd tell someone building something similar
 
