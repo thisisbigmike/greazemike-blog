@@ -16,17 +16,17 @@ And yet from Lagos to Jakarta to Mexico City, almost nobody pays for lunch with 
 
 The chain isn't the problem. Solana settles in under a second for a fraction of a cent. The problem is everything a person has to do around it. The shop wants naira, rupiah or pesos. The customer holds SOL, BONK, JUP, or whatever they bought last month. So somebody works out a rate in their head, the customer swaps, copies an address, sends, and then both of them stand at the counter refreshing an explorer and arguing about whether the rate was fair.
 
-Picture Mama Put, who sells rice and stew near the tech hubs in Yaba. A developer finishes his plate. He has $40 of SOL and BONK on his phone and ₦2,000 in his pocket that he'd rather keep. She'd take crypto happily, if it didn't mean learning to swap, trusting a rate she can't check, and staring at her screen until the money shows up. So he pays cash, and crypto loses another small, quiet vote.
+Picture Diego, a developer from Mexico City, landing in Lagos for a conference. His card is declined at the first shop he tries, the airport exchange desk wants a fifth of his money, and he hasn't had time to find naira. At lunch he stops at a Mama Put near the tech hubs in Yaba. He has $200 of SOL and USDC on his phone. She has rice, stew, and a phone of her own. Between them are two currencies that can't meet, pesos and naira, and one that already could. He pays with naira bought at the airport's rate, or he walks away hungry.
 
-Swap the naira for shillings, pesos or rupiah and the same scene plays out at a kibanda in Nairobi, a carinderia in Manila and a taco stand in Mexico City. Hundreds of millions of people now hold crypto. Almost none of the shops they walk past every day can take it.
+Now turn the map. A founder from Nairobi in Jakarta. A freelancer from Lagos in Mexico City. A student from São Paulo in Johannesburg. A nurse from Manila home for the holidays with her salary in stablecoins. Every time, the visitor holds crypto and the shop wants local money. **Crypto is the one currency both sides of the counter can already reach, and still it doesn't get used.**
 
-She doesn't need crypto. She needs to know, the moment he walks away, that she got *exactly* ₦2,000. He doesn't need a new wallet. He needs to spend what he already holds. Between them stand three enemies: **a rate nobody trusts**, **the swap, copy, send and wait routine**, and **tokens that look like money but can't actually be spent**.
+Mama Put doesn't need crypto. She needs to know, the moment Diego walks away, that she got *exactly* ₦5,000. Diego doesn't need naira or a new wallet. He needs to spend what he already holds, at a fair rate, without asking anyone where to change money. Between them stand three enemies: **a rate nobody trusts**, **the swap, copy, send and wait routine**, and **tokens that look like money but can't actually be spent**.
 
 I've spent the last year building payment tools for Nigerians: off-ramps, escrow, things that move dollars around. Every one of them ran into the same wall, and it isn't a Nigerian wall. **Crypto is easy to hold and awkward to spend, everywhere.**
 
 So for the CoinGecko × Superteam Long Tail hackathon I built **Rachma**, an Android app for the Solana Seeker. The merchant charges in their own money. The customer pays with any token they hold, by scanning a QR code or tapping phones. The merchant always receives the *exact* USDC they asked for, and their phone chimes about a second after Solana confirms it.
 
-**Why Rachma exists:** Rachma believes crypto only matters once you can spend it at the counter, and so it's on a mission to make any token as easy to accept as cash, for any shop in any country, by settling every payment in exact USDC at the local market rate.
+**Why Rachma exists:** Rachma believes crypto only matters once you can spend it at the counter, and so it's on a mission to make any token as easy to accept as cash, for any shop in any country and any customer from anywhere, by settling every payment in exact USDC at the local market rate.
 
 This post is the full stack behind it: every choice, the alternative I turned down, the code that does the work, live onchain data, and everything that broke. If you're building payments, a wallet, or anything that touches long-tail tokens, it should save you a week.
 
