@@ -154,7 +154,9 @@ nav .outline.small { color: var(--gold-100); }
 .prose li::marker { color: var(--gold-200); }
 .prose strong { color: #fff; font-weight: 600; }
 .prose em { color: #e2d6c4; }
-.prose blockquote { margin: 28px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--gold-200); font: italic 400 20px/1.6 var(--serif); color: #e2d6c4; }
+.prose blockquote { margin: 32px 0; padding: 22px 26px 4px; border: 0.8px solid var(--line); border-left: 3px solid var(--gold-200); background: var(--tint); color: var(--text); }
+.prose blockquote p:first-child strong { font: italic 400 15px var(--serif); letter-spacing: 2px; text-transform: uppercase; color: var(--gold-100); }
+.prose blockquote ul { padding-left: 20px; }
 .prose :not(pre) > code { font: 0.85em var(--mono); color: #e2c89a; background: rgba(128, 96, 48, 0.12); border: 0.8px solid var(--line-soft); padding: 0.12em 0.4em; word-break: break-word; }
 pre.code {
   position: relative; margin: 0 0 28px; padding: 22px 22px 20px; overflow-x: auto;
@@ -232,4 +234,5 @@ footer.site { margin-top: 96px; border-top: 0.8px solid rgba(128, 96, 48, 0.1); 
   .table tr { border: 0.8px solid var(--line); padding: 12px 14px; margin-bottom: 10px; }
   .table td { border: 0; padding: 2px 0; }
   .table td:first-child { color: #fff; margin-bottom: 4px; }
+  .table td:not(:first-child)[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--gold-200); font-style: italic; }
 }

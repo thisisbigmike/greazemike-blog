@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="790" viewBox="0 0 1200 790" font-family="Manrope, 'Segoe UI', sans-serif">
+  <title>How a Rachma payment flows</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A08050"/><stop offset="1" stop-color="#806030"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#A08050"/>
+    </marker>
+    <style>
+      .box { fill: #15110b; stroke: #806030; stroke-width: 1.2; }
+      .key { fill: #1c160e; stroke: #A08050; stroke-width: 1.6; }
+      .title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 26px; fill: #fff; }
+      .sub { font-size: 15px; fill: #94a3b8; }
+      .label { font-size: 15px; fill: #e2d6c4; }
+      .step { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; fill: #A08050; letter-spacing: 1px; }
+      .flow { stroke: #A08050; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 6 6; }
+      .num { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 15px; fill: #0F0C08; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="790" fill="#0F0C08"/>
+  <rect x="12" y="12" width="1176" height="766" fill="none" stroke="rgba(128,96,48,0.35)"/>
+
+  <!-- Phones -->
+  <rect class="key" x="60" y="70" width="300" height="150"/>
+  <text class="step" x="84" y="104">MERCHANT PHONE</text>
+  <text class="title" x="84" y="142">Rachma</text>
+  <text class="sub" x="84" y="172">Charge in naira · QR + NFC tag</text>
+  <text class="sub" x="84" y="196">Ledger · receipt · chime</text>
+
+  <rect class="key" x="840" y="70" width="300" height="150"/>
+  <text class="step" x="864" y="104">CUSTOMER PHONE</text>
+  <text class="title" x="864" y="142">Rachma + wallet</text>
+  <text class="sub" x="864" y="172">Scan or tap · pick a token</text>
+  <text class="sub" x="864" y="196">Sign once (Mobile Wallet Adapter)</text>
+
+  <!-- API -->
+  <rect class="box" x="450" y="300" width="300" height="150"/>
+  <text class="step" x="474" y="334">RACHMA API · VERCEL</text>
+  <text class="title" x="474" y="372">Quote, build, check</text>
+  <text class="sub" x="474" y="402">Never holds money or keys</text>
+  <text class="sub" x="474" y="426">Simulates every transaction</text>
+
+  <!-- Data and execution -->
+  <rect class="box" x="60" y="560" width="300" height="150"/>
+  <text class="step" x="84" y="594">COINGECKO API</text>
+  <text class="title" x="84" y="632">Price + liquidity</text>
+  <text class="sub" x="84" y="662">tokens/multi?include=top_pools</text>
+  <text class="sub" x="84" y="686">Pool depth · activity · holders</text>
+
+  <rect class="box" x="450" y="560" width="300" height="150"/>
+  <text class="step" x="474" y="594">JUPITER</text>
+  <text class="title" x="474" y="632">ExactOut swap</text>
+  <text class="sub" x="474" y="662">Output lands in the merchant's</text>
+  <text class="sub" x="474" y="686">USDC account, one transaction</text>
+
+  <rect class="key" x="840" y="560" width="300" height="150"/>
+  <text class="step" x="864" y="594">SOLANA</text>
+  <text class="title" x="864" y="632">Confirms in ~1 s</text>
+  <text class="sub" x="864" y="662">Exact USDC to the merchant</text>
+  <text class="sub" x="864" y="686">Memo + reference key on chain</text>
+
+  <!-- 1: charge to the customer -->
+  <path class="flow" d="M360 145 H832"/>
+  <circle cx="420" cy="145" r="13" fill="url(#gold)"/><text class="num" x="420" y="150" text-anchor="middle">1</text>
+  <text class="label" x="600" y="130" text-anchor="middle">Solana Pay request, by QR or NFC tap</text>
+
+  <!-- 2: customer asks the API -->
+  <path class="flow" d="M870 222 L758 310"/>
+  <circle cx="826" cy="257" r="13" fill="url(#gold)"/><text class="num" x="826" y="262" text-anchor="middle">2</text>
+  <text class="label" x="866" y="272">Which of my tokens can pay?</text>
+
+  <!-- API reads CoinGecko and Jupiter -->
+  <path class="flow" d="M520 452 L262 552"/>
+  <text class="label" x="372" y="492" text-anchor="end">pool liquidity</text>
+  <path class="flow" d="M600 452 V552"/>
+  <text class="label" x="612" y="508">ExactOut quote + build</text>
+
+  <!-- 3: options and the transaction back to the customer -->
+  <path class="flow dash" d="M758 342 L905 222"/>
+  <circle cx="836" cy="279" r="0" fill="none"/>
+  <circle cx="800" cy="308" r="13" fill="url(#gold)"/><text class="num" x="800" y="313" text-anchor="middle">3</text>
+  <text class="label" x="770" y="384">Options with cost + pool depth,</text>
+  <text class="label" x="770" y="404">and one transaction to sign</text>
+
+  <!-- 4: customer signs, Solana settles -->
+  <path class="flow" d="M1100 222 V552"/>
+  <circle cx="1100" cy="470" r="13" fill="url(#gold)"/><text class="num" x="1100" y="475" text-anchor="middle">4</text>
+  <text class="label" x="1084" y="510" text-anchor="end">signed and sent</text>
+
+  <!-- 5: Solana tells the merchant's phone directly -->
+  <path class="flow" d="M990 712 V748 H34 V160 H52"/>
+  <circle cx="600" cy="748" r="13" fill="url(#gold)"/><text class="num" x="600" y="753" text-anchor="middle">5</text>
+  <text class="label" x="622" y="740">websocket on the reference key → chime, about 1 s after confirmation</text>
+</svg>

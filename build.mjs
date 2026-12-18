@@ -26,6 +26,7 @@ const slugify = (s) =>
   String(s)
     .toLowerCase()
     .replace(/<[^>]+>/g, '')
+    .replace(/&[a-z0-9#]+;/g, '')
     .replace(/[^a-z0-9\s-]/g, '')
     .trim()
     .replace(/\s+/g, '-')
@@ -66,11 +67,21 @@ const marked = new Marked({
   },
 })
 
+// On phones a table becomes one card per row, so each cell carries its column's name.
+function labelCells(table) {
+  const heads = [...table.matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, '').trim())
+  return table.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, cells) => {
+    let i = 0
+    return `<tr>${cells.replace(/<td([^>]*)>/g, (_, attrs) => `<td${attrs} data-label="${esc(heads[i++] ?? '')}">`)}</tr>`
+  })
+}
+
 // Figures stand on their own, wide tables scroll in their own box, links leave the site in a new tab.
 const render = (md) =>
   marked
     .parse(md)
     .replace(/<p>(<figure>[\s\S]*?<\/figure>)<\/p>/g, '$1')
+    .replace(/<table>[\s\S]*?<\/table>/g, labelCells)
     .replace(/<table>/g, '<div class="table"><table>')
     .replace(/<\/table>/g, '</table></div>')
     .replace(/<a href="(https?:\/\/(?!blog\.greazemike\.com)[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener"')
@@ -130,6 +141,7 @@ function page({ title, description, path, image, type = 'website', body, progres
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}" />
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 ${progress ? '<div class="progress" aria-hidden="true"><span></span></div>' : ''}
@@ -158,6 +170,22 @@ ${body}
   </div>
 </footer>
 ${progress ? `<script>
+  // Read count: one read per visit, then just show the number.
+  const reads = document.querySelector('.reads')
+  if (reads) {
+    const slug = reads.dataset.slug
+    let seen = false
+    try { seen = sessionStorage.getItem('read:' + slug) === '1' } catch {}
+    fetch('/api/views?slug=' + slug, { method: seen ? 'GET' : 'POST' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || typeof d.views !== 'number' || d.views < 1) return
+        try { sessionStorage.setItem('read:' + slug, '1') } catch {}
+        reads.textContent = '· ' + d.views.toLocaleString('en-US') + (d.views === 1 ? ' read' : ' reads')
+        reads.hidden = false
+      })
+      .catch(() => {})
+  }
   const bar = document.querySelector('.progress span')
   const tick = () => {
     const max = document.documentElement.scrollHeight - innerHeight
@@ -254,7 +282,7 @@ posts.forEach((p, i) => {
       progress: true,
       body: `<article class="post wrap narrow">
   <header>
-    <div class="row">${productBadge(p)}${meta(p)}</div>
+    <div class="row">${productBadge(p)}${meta(p)}<p class="meta reads" data-slug="${p.slug}" hidden></p></div>
     <h1>${esc(p.title)}</h1>
     <p class="lede">${esc(p.description)}</p>
     ${divider}
