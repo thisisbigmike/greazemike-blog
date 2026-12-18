@@ -2,6 +2,7 @@
 // the home page, an archive, an RSS feed and a sitemap. Posts are Markdown in
 // posts/ with a small front matter block; products are listed in products.json.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join } from 'node:path'
 import hljs from 'highlight.js'
 import { Marked } from 'marked'
@@ -15,6 +16,8 @@ const SITE = {
   github: 'https://github.com/thisisbigmike',
 }
 const OUT = 'dist'
+// The stylesheet's URL changes whenever it does, so browsers never keep an old copy.
+const CSS_VERSION = createHash('sha256').update(readFileSync('public/styles.css')).digest('hex').slice(0, 10)
 
 // ---------- helpers ----------
 
@@ -126,7 +129,7 @@ function page({ title, description, path, image, type = 'website', body, progres
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/styles.css?v=${CSS_VERSION}" />
 </head>
 <body>
 ${progress ? '<div class="progress" aria-hidden="true"><span></span></div>' : ''}
