@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "rachma",
+    "name": "Rachma",
+    "tagline": "Pay with any token, get paid in exact USDC.",
+    "about": "An Android app for the Solana Seeker. Merchants charge in their own money; customers pay with any token by QR or NFC tap; the merchant receives the exact USDC.",
+    "status": "Live",
+    "links": [
+      { "label": "Download the APK", "href": "https://github.com/thisisbigmike/rachma-mobile/releases/latest" },
+      { "label": "Source code", "href": "https://github.com/thisisbigmike/rachma-mobile" }
+    ]
+  },
+  {
+    "slug": "lithos",
+    "name": "Lithos",
+    "tagline": "A plain-language report on any Solana token before you buy it.",
+    "about": "Paste a Solana token and Lithos reads its pools, holders and history into a short report you can act on.",
+    "status": "Live",
+    "links": [{ "label": "Open Lithos", "href": "https://lithos.greazemike.com" }]
+  }
+]

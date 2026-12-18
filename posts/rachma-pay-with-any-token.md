@@ -5,6 +5,9 @@ date: 2026-12-18
 slug: rachma-pay-with-any-token
 cover: /images/rachma/cover.png
 og: /images/rachma/og.png
+product: rachma
+tags: payments, solana-pay, nfc, jupiter, coingecko, android
+featured: true
 ---
 
 In Nigeria, a lot of people hold crypto. Almost nobody pays for lunch with it.
